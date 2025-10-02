@@ -1,0 +1,71 @@
+﻿from colorama import Fore, Style, init
+init(autoreset=True)
+
+
+contador_alunos = 0  # Variável para contar o número de alunos processados
+
+
+while True:
+    # Solicita o nome do aluno
+    nome = input(Fore.CYAN + "Digite o nome do aluno (ou digite 'end' para encerrar): ")
+
+
+    # Verifica se o usuário deseja encerrar o programa
+    if nome.lower() == "end":
+        print(Fore.YELLOW + "\nEncerrando o programa... Até a próxima! 👋")
+        break
+
+
+    # Solicita o nome da disciplina
+    disciplina = input("Digite o nome da disciplina: ")
+
+
+    # Exibe a caixinha de aviso
+    print("\n" + "="*50)
+    print(Fore.YELLOW + "📌 Ao inserir as notas, utilize apenas algarismos de 0 a 10.")
+    print("="*50 + "\n")
+
+
+    # Função para validar nota
+    def obter_nota(trimestre):
+        while True:
+            try:
+                nota = float(input(f"Digite a média do {trimestre} trimestre: "))
+                if 0 <= nota <= 10:
+                    return nota
+                else:
+                    print(Fore.RED + "⚠️ Digite valores de 0 a 10.")
+            except ValueError:
+                print(Fore.RED + "⚠️ Digite valores numéricos de 0 a 10.")
+
+
+    # Solicita as notas com validação
+    nota1 = obter_nota("1º")
+    nota2 = obter_nota("2º")
+    nota3 = obter_nota("3º")
+
+
+    # Calcula a média
+    media = (nota1 + nota2 + nota3) / 3
+
+
+    # Atualiza o contador
+    contador_alunos += 1
+
+
+    # Exibe o resultado
+    print(f"\nAluno #{contador_alunos}: {nome}")
+    print(f"Disciplina: {disciplina}")
+    print(f"Média final: {media:.2f}")
+
+
+    # Verifica se o aluno foi aprovado ou reprovado
+    if media >= 6:
+        print(Fore.GREEN + "Situação: Aprovado ✅")
+    else:
+        print(Fore.RED + "Situação: Reprovado ❌")
+
+
+    # Aguarda Enter para reiniciar
+    input("\nPressione Enter para calcular a média de outro aluno...")
+    print("\n" + "-"*40 + "\n")
